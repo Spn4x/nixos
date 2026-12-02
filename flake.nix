@@ -18,11 +18,11 @@
     zen-browser.url = "github:youwen5/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
 
-    freesmlauncher = {
-      url = "github:FreesmTeam/FreesmLauncher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    freesmlauncher.url = "github:FreesmTeam/FreesmLauncher/develop";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
    # noctalia = {
    # url = "github:noctalia-dev/noctalia";
    # inputs.nixpkgs.follows = "nixpkgs"; 

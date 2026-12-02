@@ -17,21 +17,29 @@ let
     inputs.zen-browser.packages.${pkgs.system}.default
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.freesmlauncher.packages.${pkgs.system}.freesmlauncher
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 in
 {
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      inputs.umbriel.nixosModules.default
     ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelParams = [ "i915.enable_psr=0" ];
+  boot.kernelParams = [
+    "i915.enable_psr=0"
+    "i8042.reset=1"
+    "i8042.nomux=1"
+    "i8042.nopnp=1"
+    "psmouse.synaptics_intertouch=0"
+  ];
 
   # Use latest kernel.
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   networking.hostName = "nixos"; # Define your hostname.
 
@@ -161,6 +169,7 @@ environment.gnome.excludePackages = with pkgs; [
   capSysAdmin = true; 
   openFirewall = true; 
 };
+programs.umbriel.enable = true;
 
   hardware.uinput.enable = true;
   hardware.graphics = {
@@ -183,16 +192,28 @@ environment.gnome.excludePackages = with pkgs; [
 
   users.users."meismeric" = {
     isNormalUser = true;
-    uid = 1000;
+    uid = 1001;
     description = "Meismeric";
     shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" "video" "render" "input" "uinput" "docker" ];
     packages = with pkgs; [];
   };
+
+  users.users."testuser" = {
+    isNormalUser = true;
+    description = "Test User";
+    extraGroups = [ "networkmanager" "wheel" "video" "input" ];
+    initialPassword = "test";
+  };
   
   services.udev.extraRules = ''
   KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess", MODE="0660", GROUP="uinput"
 '';
+
+xdg.mime.defaultApplications = {
+  "inode/directory" = "dev.noctalia.luciole.desktop";
+};
+
 
 environment.systemPackages = (with pkgs; [
      # --- Unstable ---
@@ -230,6 +251,8 @@ environment.systemPackages = (with pkgs; [
      gcc
      nodejs
      godot_4
+     playerctl
+     python3
      
      # PHP + MySQL extensions + Composer
      (php.buildEnv {
