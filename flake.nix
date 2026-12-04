@@ -33,12 +33,6 @@
   outputs = { self, nixpkgs, home-manager, zen-browser, freesmlauncher, ... }@inputs: 
   let
     system = "x86_64-linux";
-    
-    # Configure the unstable package set to allow unfree apps
-    # pkgs-unstable = import nixpkgs-unstable {
-    #   inherit system;
-    #   config.allowUnfree = true;
-    # };
   in {
     nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
       inherit system;
