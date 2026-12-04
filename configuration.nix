@@ -305,6 +305,7 @@ environment.systemPackages = (with pkgs; [
      #gnome-tweaks
      nwg-look
      scrcpy
+     aichat
 
      # --- b3 ---
      brave
