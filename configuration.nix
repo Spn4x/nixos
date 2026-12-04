@@ -9,6 +9,60 @@ let
     inherit (pkgs) system;
     config.allowUnfree = true;
   };
+wincLibs = with pkgs; [
+    wayland
+    libxkbcommon
+    libx11
+    libxcb
+    libxcursor
+    libxi
+    libxrandr
+    fontconfig
+    freetype
+    libGL
+    vulkan-loader
+    dbus
+    stdenv.cc.cc.lib
+  ];
+
+  winc = pkgs.stdenv.mkDerivation rec {
+    pname = "winc";
+    version = "0.2.441";
+
+  src = pkgs.fetchurl {
+      url = "https://github.com/DEEIX-AI/Winc/releases/download/v${version}/winc-${version}-1-x86_64.pkg.tar.zst";
+      hash = "sha256-o15drt9BMOefpxIestDJYleRQZ5qEouEdy3hd1wJuBk=";
+    };
+
+    nativeBuildInputs = with pkgs; [
+      zstd
+      autoPatchelfHook
+    ];
+
+    buildInputs = wincLibs;
+
+    # Patches dlopen() paths directly into the binary without touching terminal env vars
+    appendRunpaths = [
+      (pkgs.lib.makeLibraryPath wincLibs)
+    ];
+
+    dontUnpack = true;
+
+    installPhase = ''
+      runHook preInstall
+
+      zstd -dc $src | tar -xf -
+      mkdir -p $out/bin $out/share
+      cp -r usr/bin/* $out/bin/
+      cp -r usr/share/* $out/share/
+
+      for f in $out/share/applications/*.desktop; do
+        substituteInPlace "$f" --replace-quiet "/usr/bin/winc" "winc"
+      done
+
+      runHook postInstall
+    '';
+  };
 in
 
 let
@@ -25,6 +79,7 @@ in
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       inputs.umbriel.nixosModules.default
+      inputs.noctalia-greeter.nixosModules.default
     ];
 
   # Bootloader.
@@ -90,6 +145,19 @@ in
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
+
+  services.displayManager.noctalia-greeter = {
+    enable = false;
+    passwordless-sync-users = [ "meismeric" ];
+    settings = {
+      keyboard.layout = "us";
+      cursor = {
+        theme = "Bibata-Modern-Ice";
+        size = 24;
+        path = pkgs.bibata-cursors;
+      };
+    };
+  };
   services.desktopManager.gnome.enable = true;
   services.openssh.enable = true;
 
@@ -218,6 +286,7 @@ xdg.mime.defaultApplications = {
 environment.systemPackages = (with pkgs; [
      # --- Unstable ---
      #unstable.umbriel  
+     winc
 
      # --- b1 ---
      spotiflac
@@ -361,6 +430,7 @@ environment.systemPackages = (with pkgs; [
     "com.google.AndroidStudio"
     "org.localsend.localsend_app"
     "net.lutris.Lutris"
+    "io.github.hedge_dev.hedgemodmanager"
   ];
 
   environment.sessionVariables = {
