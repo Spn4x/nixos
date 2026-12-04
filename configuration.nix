@@ -322,6 +322,9 @@ environment.systemPackages = (with pkgs; [
      godot_4
      playerctl
      python3
+     rustc
+     cargo
+     rust-analyzer
      
      # PHP + MySQL extensions + Composer
      (php.buildEnv {
@@ -437,6 +440,7 @@ environment.systemPackages = (with pkgs; [
     XCURSOR_THEME = "Bibata-Modern-Ice";
     XCURSOR_SIZE = "24";
     LIBVA_DRIVER_NAME = "iHD";
+    RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
   };
 
 
