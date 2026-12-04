@@ -428,12 +428,12 @@ environment.systemPackages = (with pkgs; [
   services.flatpak.enable = true;
   services.flatpak.packages = [
     "org.vinegarhq.Sober"
-    "com.github.neithern.g4music"
     "io.mrarm.mcpelauncher"
     "com.google.AndroidStudio"
     "org.localsend.localsend_app"
     "net.lutris.Lutris"
     "io.github.hedge_dev.hedgemodmanager"
+    "app.rufin.rufin"
   ];
 
   environment.sessionVariables = {
