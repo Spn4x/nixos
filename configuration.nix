@@ -199,6 +199,7 @@ environment.gnome.excludePackages = with pkgs; [
   };
 
   programs.zsh.enable = true;
+  programs.fish.enable = true;
   programs.firefox.enable = false;
   programs.niri.enable = true;
   programs.kdeconnect.enable = true;
@@ -262,17 +263,11 @@ programs.umbriel.enable = true;
     isNormalUser = true;
     uid = 1001;
     description = "Meismeric";
-    shell = pkgs.zsh;
+    shell = pkgs.fish;
     extraGroups = [ "networkmanager" "wheel" "video" "render" "input" "uinput" "docker" ];
     packages = with pkgs; [];
   };
 
-  users.users."testuser" = {
-    isNormalUser = true;
-    description = "Test User";
-    extraGroups = [ "networkmanager" "wheel" "video" "input" ];
-    initialPassword = "test";
-  };
   
   services.udev.extraRules = ''
   KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess", MODE="0660", GROUP="uinput"
@@ -323,10 +318,7 @@ environment.systemPackages = (with pkgs; [
      godot_4
      playerctl
      python3
-     rustc
-     cargo
-     rust-analyzer
-     
+
      # PHP + MySQL extensions + Composer
      (php.buildEnv {
        extensions = ({ enabled, all }: enabled ++ (with all; [
