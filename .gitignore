@@ -1,0 +1,9 @@
+*~
+*.swp
+*.bak
+.cache/
+result
+result-*
+*.key
+*.pem
+secrets/
