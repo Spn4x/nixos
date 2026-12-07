@@ -5,6 +5,10 @@
   home.homeDirectory = "/home/meismeric";
   home.stateVersion = "26.05";
 
+  xdg.configFile."umbriel".source = ./umbriel-config;
+  xdg.configFile."niri/config.kdl".source = ./niri-config/niri.kdl;
+  xdg.configFile."niri/noctalia.kdl".source = ./niri-config/noctalia.kdl;
+
   gtk = {
     enable = true;
     iconTheme = {
@@ -13,9 +17,9 @@
     };
   };
 
-    dconf.settings = {
+  dconf.settings = {
     "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark"; 
+      color-scheme = "prefer-dark";
       icon-theme = "Adwaita";
       cursor-theme = "Bibata-Modern-Classic";
       cursor-size = 24;

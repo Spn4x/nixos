@@ -422,7 +422,6 @@ environment.systemPackages = (with pkgs; [
   services.flatpak.packages = [
     "org.vinegarhq.Sober"
     "io.mrarm.mcpelauncher"
-    "com.google.AndroidStudio"
     "org.localsend.localsend_app"
     "net.lutris.Lutris"
     "io.github.hedge_dev.hedgemodmanager"

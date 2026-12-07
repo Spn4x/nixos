@@ -1,0 +1,165 @@
+[general]
+autostart = [
+  "noctalia",
+  "nwg-look -a",
+  "foot --server",
+  "bash -c 'sleep 20 && blueman-applet'",
+]
+
+[environment]
+QT_QPA_PLATFORM = "wayland"
+SDL_VIDEODRIVER = "wayland"
+GDK_BACKEND = "wayland"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+GTK_USE_PORTAL = "1"
+
+[input.keyboard]
+layout = "us"
+
+[input.cursor]
+theme = "Bibata-Modern-Classic"
+size = 22
+
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+
+[input.mouse]
+sensitivity = -0.3
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[layout]
+gap = 2
+
+[layout.struts]
+left = 4
+right = 4
+top = 4
+bottom = 4
+
+[layout.scrolling]
+default_extent_fraction = 1.0
+center_focused = "on_overflow"
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 4
+
+[appearance.shadow]
+enabled = true
+softness = 10
+
+[colors]
+shadow = "#00000088"
+
+[[window_rule]]
+match.app_id = "^(pavucontrol|org\\.kde\\.polkit-kde-authentication-agent-1|lxqt-policykit-agent|xdg-desktop-portal-gtk|xdg-desktop-portal-kde|qt5ct|qt6ct|nwg-look|nvimfloat|nm-connection-editor|blueman-manager|GLava)$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^(Bluetooth Devices|Open File|Save File|Choose Files)$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^(dev\\.noctalia\\.luciole|luciole)$"
+default_floating = true
+default_floating_size_px = { width = 1100, height = 620 }
+
+[hot_corners.top_left]
+enabled = true
+action = "overview-open"
+delay_ms = 50
+
+[keybinds]
+# Apps & Noctalia
+"Mod+Return" = "spawn foot"
+"Mod+D"      = "spawn noctalia msg panel-open launcher"
+"Mod+L"      = "spawn noctalia msg session lock"
+"Mod+B"      = "spawn brave --enable-features=UseOzonePlatform,WebUIDarkMode --ozone-platform=wayland --no-first-run --disable-background-networking --no-default-browser-check --force-dark-mode --gtk"
+"Print"      = "spawn noctalia msg screenshot-region"
+"Mod+V"      = "spawn bash -c winc"
+"Mod+R"      = "spawn bash -c '~/dotfiles/.config/hypr/scripts/wofi-bootmenu.sh'"
+"Alt+Space"  = "spawn noctalia msg bar-toggle"
+"Mod+W"      = "spawn noctalia msg wallpaper-next"
+"Mod+N"      = "spawn noctalia msg panel-toggle noctalia/notes:panel"
+"Mod+E"      = "spawn luciole"
+#"Mod+Tab"    = "spawn noctalia msg window-switcher hold"
+"Mod+Tab"    = "overview-toggle spread"
+"Mod+T"      = "workspace-set-layout toggle scrolling dwindle"
+
+# Media & Brightness Keys (work on lockscreen too)
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down current 5", allow_when_locked = true }
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up current 5", allow_when_locked = true }
+"XF86AudioLowerVolume"  = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioRaiseVolume"  = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioMute"         = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
+
+# Window, Column & Session Controls
+"Mod+Q"       = "window-close"
+"Mod+F"       = "window-toggle-fullscreen"
+"Mod+Shift+F" = "window-toggle-maximize"
+"Mod+Shift+D" = "window-set-primary-extent 0.5"
+"Mod+P"       = "window-consume-from-right"
+"Mod+Shift+P" = "window-consume-or-expel-right"
+"Mod+A"       = "window-toggle-floating"
+"Mod+Shift+A" = "window-focus-switch-floating"
+"Mod+S"       = "window-center"
+"Mod+Shift+O" = "overview-toggle"
+"Mod+Shift+L" = "cheatsheet-toggle"
+"Mod+M"       = "session-quit"
+"Mod+Shift+R" = "session-quit skip-confirmation"
+
+# Focus Navigation
+"Mod+Left"  = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up"    = "window-focus-up"
+"Mod+Down"  = "window-focus-down"
+"Mod+H"     = "window-focus-left"
+"Mod+J"     = "window-focus-down"
+"Mod+K"     = "window-focus-up"
+
+# Window Movement
+"Mod+Shift+Left"  = "column-move-left"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+Up"    = "window-move-up"
+"Mod+Shift+Down"  = "window-move-down"
+
+# Resizing
+"Mod+Ctrl+Left"  = "window-modify-primary-extent -0.2"
+"Mod+Ctrl+Right" = "window-modify-primary-extent +0.2"
+"Mod+Ctrl+Up"    = "window-modify-secondary-extent -0.2"
+"Mod+Ctrl+Down"  = "window-modify-secondary-extent +0.2"
+
+# Mouse Scroll Navigation
+"Mod+WheelUp"   = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+
+# Workspace Switching
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+
+# Move to Workspace
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+
+[include.optional]
+files = ["noctalia.toml"]
