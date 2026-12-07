@@ -1,0 +1,15 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+always_show_tab_bar = false
+chooser_show_hidden = true
+directories_first = true
+hidden_last = false
+show_hidden = true
+show_preview = false
+show_sidebar = true
+sidebar_width = 228
+sort_by = "modified"
+sort_descending = true
+view_mode = "list"

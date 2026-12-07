@@ -1,0 +1,493 @@
+[audio]
+enable_overdrive = true
+enable_sounds = true
+
+[bar]
+order = [ "bottom", "Left", "top" ]
+
+    [bar.Left]
+    capsule = true
+    center = [ "group:g1", "group:g3", "group:g2" ]
+    enabled = true
+    end = []
+    layer = "overlay"
+    margin_ends = 215
+    position = "right"
+    reserve_space = false
+    show_tooltip = false
+    smart_auto_hide = true
+    start = []
+
+        [[bar.Left.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "brightness", "volume", "tray" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.Left.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "bar_2", "notes" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.Left.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "network_tx", "network_rx", "cpu" ]
+        opacity = 1.0
+        padding = 6.0
+
+    [bar.bottom]
+    border = "primary"
+    capsule = true
+    capsule_padding = 10.0
+    center = [ "group:g4", "media", "group:g2", "group:g5", "group:g1", "group:g3" ]
+    end = []
+    font_family = "Adwaita Sans"
+    layer = "overlay"
+    margin_ends = 305
+    position = "bottom"
+    reserve_space = false
+    show_tooltip = false
+    smart_auto_hide = true
+    start = []
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "volume", "battery" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "clock", "date" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "control-center", "clipboard", "session" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g4"
+        members = [ "launcher", "wallpaper", "notifications", "bar" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g5"
+        members = [ "network", "toggle", "bluetooth" ]
+        opacity = 1.0
+        padding = 6.0
+
+    [bar.top]
+    center = [ "lyrics" ]
+    enabled = false
+    end = []
+    margin_ends = 400
+    show_tooltip = false
+    start = []
+
+[battery]
+warning_threshold = 30
+
+[calendar]
+enabled = true
+event_time_format = "{:%-I:%M %p}"
+
+    [calendar.account.personal_google]
+    color = "on_primary"
+    type = "google"
+
+[control_center.media]
+show_visualizer = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "screen_time"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 24
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 288.0
+    box_width = 288.0
+    cx = 149.0
+    cy = 624.0
+    enabled = false
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.80000000000000004
+        background_padding = 10
+        background_radius = 12
+        bar_width = 0.59999999999999998
+        bloom_intensity = 0.5
+        fade_when_idle = true
+        inner_diameter = 0.69999999999999996
+        primary_color = "on_primary"
+        ring_opacity = 0.80000000000000004
+        rotation_speed = 0.5
+        secondary_color = "on_primary"
+        sensitivity = 1.5
+        visualization_mode = "bars_rings"
+        wave_thickness = 1.0
+
+[dock]
+enabled = true
+icon_size = 36
+launcher_custom_image_colorize = true
+launcher_position = "start"
+layer = "overlay"
+pinned = [ "zen", "brave-browser", "net.lutris.Lutris", "app.rufin.rufin", "winc" ]
+position = "top"
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[hooks]
+started = "nwg-look -a"
+
+[hot_corners]
+enabled = true
+
+    [hot_corners.top_left]
+    command = "umbriel msg overview-toggle"
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blurred_desktop = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "lockscreen-login-box@WL-1", "lockscreen-login-box@eDP-1", "lockscreen-widget-0000000000000001" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 675.0
+    cy = 570.0
+    output = "WL-1"
+    placement_height = 752.0
+    placement_width = 1350.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 196.0
+    box_width = 1008.0
+    cx = 683.0
+    cy = 658.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 1.0
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 224.0
+    box_width = 720.0
+    cx = 683.0
+    cy = 384.0
+    output = "eDP-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = true
+        format = "{:%-I:%M %p}"
+        shadow = false
+
+[notification]
+layer = "overlay"
+position = "top_center"
+
+[osd.kinds]
+media = false
+
+[plugin_settings."barrulus/umbriel-shaders"]
+shaders_placement = "attached"
+
+[plugin_settings."cleboost/hotspot"]
+password = "12345678"
+
+[plugin_settings."h465855hgg/lyrics"]
+lyrics_source = "lrclib"
+lyrics_sources = [ "lrclib", "splayer_next", "netease", "splayer", "qqmusic", "kugou", "qishui", "apple_music", "spotify" ]
+
+[plugin_settings."noctalia/notes"]
+panel_open_near_click = true
+panel_placement = "attached"
+panel_position = "auto"
+
+[plugins]
+enabled = [ "noctalia/timer", "noctalia/notes", "noctalia/umbriel-companion" ]
+
+[shell]
+font_family = "Adwaita Sans"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
+panel_anchor_bar = "bottom"
+password_style = "random"
+polkit_agent = true
+screen_time_enabled = true
+telemetry_enabled = true
+time_format = "{:%-I:%M %p}"
+umbriel_audio_provider_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    categories = false
+    layout = "simple"
+    session_search = true
+    width = 660
+
+        [shell.launcher.providers.emoji]
+        global = true
+
+        [shell.launcher.providers.session]
+        global = true
+
+    [shell.panel]
+    borders = false
+    clipboard_placement = "attached"
+    launcher_placement = "attached"
+    polkit_placement = "attached"
+    session_placement = "floating"
+    wallpaper_placement = "floating"
+
+    [shell.screenshot]
+    annotate = true
+    save_to_file = false
+    show_region_dimensions = false
+
+    [shell.window_switcher]
+    mru = true
+
+[theme]
+builtin = "Noctalia"
+custom_palette = "the-sakura-fs"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "muted"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "kcolorscheme", "luciole", "niri", "qt", "umbriel" ]
+    community_ids = [ "zen-browser", "neovim", "obsidian", "vscode", "obs", "papirus-icons", "yazi" ]
+
+[wallpaper]
+directory = "/home/meismeric/Pictures/Wallpapers"
+transition_on_startup = true
+
+    [wallpaper.default]
+    path = "/home/meismeric/Pictures/Wallpapers/Makahiya.png"
+
+    [wallpaper.last]
+    path = "/home/meismeric/Pictures/Wallpapers/Makahiya.png"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/meismeric/Pictures/Wallpapers/Makahiya.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/meismeric/Pictures/Wallpapers/Tower Over the Lake.png"
+    theme_mode = "auto"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/meismeric/Pictures/Wallpapers/Suspension Bridge.jpeg"
+    theme_mode = "dark"
+    wallpaper_scheme = "muted"
+
+[widget.audio_visualizer]
+enabled = false
+mirrored = false
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bar_2]
+type = "noctalia/timer:bar"
+
+[widget.bluetooth]
+enabled = true
+
+[widget.brightness]
+enabled = true
+
+    [widget.brightness.actions]
+    left = "none"
+    middle = "none"
+
+[widget.clock]
+format = "{:%-I:%M %p}"
+
+[widget.control-center]
+enabled = true
+
+[widget.cpu]
+show_value = false
+
+[widget.launcher]
+enabled = true
+
+[widget.lyrics]
+type = "h465855hgg/lyrics:lyrics"
+
+[widget.media]
+enabled = true
+max_length = 175
+min_length = 175
+title_scroll = "on_hover"
+
+[widget.network]
+show_label = false
+
+[widget.network_rx]
+network_speed_compact = true
+show_label = false
+show_value = false
+
+    [widget.network_rx.actions]
+    left = "none"
+    middle = "none"
+
+[widget.network_tx]
+network_speed_compact = true
+show_label = false
+show_value = false
+
+    [widget.network_tx.actions]
+    left = "none"
+    middle = "none"
+
+[widget.notes]
+type = "noctalia/notes:notes"
+
+[widget.toggle]
+type = "cleboost/hotspot:toggle"
+
+[widget.tray]
+capsule = true
+icon_color = "primary"
+
+[widget.volume]
+enabled = true
+
+    [widget.volume.actions]
+    middle = "none"

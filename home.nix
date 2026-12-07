@@ -1,13 +1,53 @@
 { config, pkgs, ... }:
 
+let
+  rebuild-env = pkgs.writeShellScriptBin "rebuild-env" ''
+    set -e
+
+    cd /home/meismeric/NixDots
+
+    echo ":: Exporting Noctalia config..."
+    mkdir -p noctalia-config
+    noctalia config export > noctalia-config/config.toml
+
+    echo ":: Staging changes in Git..."
+    git add .
+
+    echo ":: Rebuilding NixOS..."
+    sudo nixos-rebuild switch --flake .
+  '';
+in
 {
   home.username = "meismeric";
   home.homeDirectory = "/home/meismeric";
   home.stateVersion = "26.05";
 
-  xdg.configFile."umbriel".source = ./umbriel-config;
-  xdg.configFile."niri/config.kdl".source = ./niri-config/niri.kdl;
-  xdg.configFile."niri/noctalia.kdl".source = ./niri-config/noctalia.kdl;
+  home.file."Pictures/Wallpapers".source = ./Wallpapers;
+  home.file.".zshrc".source = ./common-conf/zsh/.zshrc;
+
+  xdg.dataFile."easyeffects" = {
+    source = ./common-conf/easyeffects;
+    recursive = true;
+  };
+
+  xdg.configFile = {
+    "umbriel".source = ./umbriel-config;
+    "noctalia".source = ./noctalia-config;
+    "niri/config.kdl".source = ./niri-config/niri.kdl;
+    "niri/noctalia.kdl".source = ./niri-config/noctalia.kdl;
+
+    "fish/config.fish".source = ./common-conf/fish/config.fish;
+    "foot".source = ./common-conf/foot;
+    "kitty".source = ./common-conf/kitty;
+    "winc/themes".source = ./common-conf/winc/themes;
+    "winc/shell".source = ./common-conf/winc/shell;
+    "fastfetch".source = ./common-conf/fastfetch;
+    "luciole".source = ./common-conf/luciole;
+  };
+
+  home.packages = [
+    rebuild-env
+  ];
 
   gtk = {
     enable = true;

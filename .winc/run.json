@@ -1,8 +1,8 @@
 {
   "configurations": [
     {
-      "name": "Rebuild Environment",
-      "command": "sudo nixos-rebuild switch --flake .",
+      "name": "Sync & Rebuild",
+      "command": "rebuild-env",
       "args": [],
       "cwd": ".",
       "env": {}
