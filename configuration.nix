@@ -27,11 +27,11 @@ wincLibs = with pkgs; [
 
   winc = pkgs.stdenv.mkDerivation rec {
     pname = "winc";
-    version = "0.2.441";
+    version = "0.2.719";
 
   src = pkgs.fetchurl {
       url = "https://github.com/DEEIX-AI/Winc/releases/download/v${version}/winc-${version}-1-x86_64.pkg.tar.zst";
-      hash = "sha256-o15drt9BMOefpxIestDJYleRQZ5qEouEdy3hd1wJuBk=";
+      hash = "sha256:3a7402d47b7e530dcf8e09f44b6232da5ae7b6370bcda0191cc74363c946b1e5";
     };
 
     nativeBuildInputs = with pkgs; [
@@ -100,11 +100,11 @@ in
 
   # Enable networking
   networking.networkmanager.enable = true;
-  services.power-profiles-daemon.enable = false;
+  services.power-profiles-daemon.enable = true;
 
   # Enable TLP with battery charge thresholds
   services.tlp = {
-    enable = true;
+    enable = false;
     settings = {
       START_CHARGE_THRESH_BAT0 = 78;
       STOP_CHARGE_THRESH_BAT0 = 80;
@@ -259,19 +259,25 @@ programs.umbriel.enable = true;
     "vm.page-cluster" = 0;
   };
 
+  users.groups.fan_ctl = { };
+  systemd.tmpfiles.rules = [
+    "z /proc/acpi/ibm/fan 0664 root fan_ctl -"
+  ];
+  
   users.users."meismeric" = {
     isNormalUser = true;
     uid = 1001;
     description = "Meismeric";
     shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" "video" "render" "input" "uinput" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "render" "input" "uinput" "docker" "fan_ctl"];
     packages = with pkgs; [];
   };
 
   
   services.udev.extraRules = ''
-  KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess", MODE="0660", GROUP="uinput"
-'';
+    KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess", MODE="0660", GROUP="uinput"
+    ACTION=="add|bind", SUBSYSTEM=="platform", DRIVER=="thinkpad_acpi", RUN+="${pkgs.coreutils}/bin/chgrp fan_ctl /proc/acpi/ibm/fan", RUN+="${pkgs.coreutils}/bin/chmod 0664 /proc/acpi/ibm/fan"
+  '';
 
 xdg.mime.defaultApplications = {
   "inode/directory" = "dev.noctalia.luciole.desktop";
@@ -442,6 +448,10 @@ environment.systemPackages = (with pkgs; [
     memoryPercent = 50; 
     priority = 100;
   };
+  
+  boot.extraModprobeConfig = ''
+    options thinkpad_acpi fan_control=1
+  '';
 
 
   system.stateVersion = "26.05"; 

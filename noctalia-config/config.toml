@@ -59,7 +59,7 @@ order = [ "bottom", "Left", "top" ]
     end = []
     font_family = "Adwaita Sans"
     layer = "overlay"
-    margin_ends = 305
+    margin_ends = 260
     position = "bottom"
     reserve_space = false
     show_tooltip = false
@@ -73,7 +73,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "volume", "battery" ]
+        members = [ "volume", "battery", "widget" ]
         opacity = 1.0
         padding = 6.0
 
@@ -334,7 +334,7 @@ panel_placement = "attached"
 panel_position = "auto"
 
 [plugins]
-enabled = [ "noctalia/timer", "noctalia/notes", "noctalia/umbriel-companion" ]
+enabled = [ "noctalia/timer", "noctalia/notes", "noctalia/umbriel-companion", "piero-93/thinkpad-fan" ]
 
 [shell]
 font_family = "Adwaita Sans"
@@ -368,6 +368,7 @@ umbriel_overview_type_to_launch_enabled = true
     borders = false
     clipboard_placement = "attached"
     launcher_placement = "attached"
+    open_near_click_clipboard = true
     polkit_placement = "attached"
     session_placement = "floating"
     wallpaper_placement = "floating"
@@ -396,13 +397,13 @@ directory = "/home/meismeric/Pictures/Wallpapers"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/meismeric/Pictures/Wallpapers/Orange-Flower.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Watermill.png"
 
     [wallpaper.last]
-    path = "/home/meismeric/Pictures/Wallpapers/Orange-Flower.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Watermill.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/meismeric/Pictures/Wallpapers/Orange-Flower.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Watermill.png"
 
     [[wallpaper.favorite]]
     path = "/home/meismeric/Pictures/Wallpapers/Tower Over the Lake.png"
@@ -491,3 +492,6 @@ enabled = true
 
     [widget.volume.actions]
     middle = "none"
+
+[widget.widget]
+type = "piero-93/thinkpad-fan:widget"
