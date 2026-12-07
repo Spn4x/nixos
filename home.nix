@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 let
   rebuild-env = pkgs.writeShellScriptBin "rebuild-env" ''
@@ -9,6 +9,12 @@ let
     echo ":: Exporting Noctalia config..."
     mkdir -p noctalia-config
     noctalia config export > noctalia-config/config.toml
+
+    if [ -f "$HOME/.config/winc/config.json" ]; then
+      echo ":: Exporting sanitized Winc config..."
+      mkdir -p common-conf/winc
+      ${pkgs.jq}/bin/jq '.ai.apiKey = ""' "$HOME/.config/winc/config.json" > common-conf/winc/config.json
+    fi
 
     echo ":: Staging changes in Git..."
     git add .
@@ -44,6 +50,14 @@ in
     "fastfetch".source = ./common-conf/fastfetch;
     "luciole".source = ./common-conf/luciole;
   };
+
+  home.activation.wincConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -f "$HOME/.config/winc/config.json" ]; then
+      mkdir -p "$HOME/.config/winc"
+      cp "${./common-conf/winc/config.json}" "$HOME/.config/winc/config.json"
+      chmod 644 "$HOME/.config/winc/config.json"
+    fi
+  '';
 
   home.packages = [
     rebuild-env

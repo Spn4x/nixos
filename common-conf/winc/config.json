@@ -1,0 +1,58 @@
+{
+  "editor": {
+    "font": "jetbrains mono",
+    "size": 15,
+    "wordWrap": true,
+    "diffInline": false
+  },
+  "ui": {
+    "font": "Inter",
+    "size": 14,
+    "titleBarStyle": "custom"
+  },
+  "terminal": {
+    "enabled": true,
+    "size": 15
+  },
+  "git": {
+    "enabled": true,
+    "confirmPush": false,
+    "trustAllRepositories": true,
+    "commitHistory": true,
+    "stagingArea": true,
+    "combinedDiff": false,
+    "generateCommitMessage": true
+  },
+  "ai": {
+    "baseUrl": "https://inference.meganova.ai/v1",
+    "apiKey": "",
+    "protocol": "chatCompletions",
+    "model": "zai-org/GLM-4.7-Flash"
+  },
+  "remote": {
+    "enabled": true
+  },
+  "keyboard": {
+    "keymap": "vscode",
+    "shortcuts": {
+      "decreaseFontSize": [
+        "ctrl+-"
+      ],
+      "increaseFontSize": [
+        "ctrl+="
+      ],
+      "resetFontSize": [
+        "ctrl+0"
+      ],
+      "toggleSidebar": [
+        "alt+e"
+      ]
+    }
+  },
+  "lsp": {
+    "enabled": true,
+    "autoStart": true
+  },
+  "theme": "dark",
+  "darkTheme": "veil-umber"
+}
