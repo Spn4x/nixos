@@ -396,13 +396,13 @@ directory = "/home/meismeric/Pictures/Wallpapers"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/meismeric/Pictures/Wallpapers/Makahiya.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Orange-Flower.png"
 
     [wallpaper.last]
-    path = "/home/meismeric/Pictures/Wallpapers/Makahiya.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Orange-Flower.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/meismeric/Pictures/Wallpapers/Makahiya.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Orange-Flower.png"
 
     [[wallpaper.favorite]]
     path = "/home/meismeric/Pictures/Wallpapers/Tower Over the Lake.png"

@@ -37,18 +37,17 @@ in
   };
 
   xdg.configFile = {
-    "umbriel".source = ./umbriel-config;
+    "umbriel/config.toml".source = ./umbriel-config/config.toml;
     "noctalia".source = ./noctalia-config;
     "niri/config.kdl".source = ./niri-config/niri.kdl;
-    "niri/noctalia.kdl".source = ./niri-config/noctalia.kdl;
 
     "fish/config.fish".source = ./common-conf/fish/config.fish;
-    "foot".source = ./common-conf/foot;
+    "foot/foot.ini".source = ./common-conf/foot/foot.ini;
     "kitty".source = ./common-conf/kitty;
     "winc/themes".source = ./common-conf/winc/themes;
     "winc/shell".source = ./common-conf/winc/shell;
     "fastfetch".source = ./common-conf/fastfetch;
-    "luciole".source = ./common-conf/luciole;
+    "luciole/config.toml".source = ./common-conf/luciole/config.toml;
   };
 
   home.activation.wincConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

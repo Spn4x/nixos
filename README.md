@@ -4,6 +4,9 @@ My NixOS + Home Manager config.
 
 ## Screenshots
 
+![Desktop](./screenshots/desktop.png)
+![Apps Open](./screenshots/appsopen.png)
+
 ## Setup
 
 - OS: NixOS 26.05 (zen kernel)
