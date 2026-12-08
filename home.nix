@@ -1,6 +1,8 @@
 { config, pkgs, lib, ... }:
 
 let
+  dot = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/NixDots/${path}";
+
   rebuild-env = pkgs.writeShellScriptBin "rebuild-env" ''
     set -e
 
@@ -29,7 +31,7 @@ in
   home.stateVersion = "26.05";
 
   home.file."Pictures/Wallpapers".source = ./Wallpapers;
-  home.file.".zshrc".source = ./common-conf/zsh/.zshrc;
+  home.file.".zshrc".source = dot "common-conf/zsh/.zshrc";
 
   xdg.dataFile."easyeffects" = {
     source = ./common-conf/easyeffects;
@@ -37,17 +39,17 @@ in
   };
 
   xdg.configFile = {
-    "umbriel/config.toml".source = ./umbriel-config/config.toml;
+    "umbriel/config.toml".source = dot "umbriel-config/config.toml";
     "noctalia".source = ./noctalia-config;
-    "niri/config.kdl".source = ./niri-config/niri.kdl;
+    "niri/config.kdl".source = dot "niri-config/niri.kdl";
 
-    "fish/config.fish".source = ./common-conf/fish/config.fish;
-    "foot/foot.ini".source = ./common-conf/foot/foot.ini;
-    "kitty".source = ./common-conf/kitty;
-    "winc/themes".source = ./common-conf/winc/themes;
-    "winc/shell".source = ./common-conf/winc/shell;
-    "fastfetch".source = ./common-conf/fastfetch;
-    "luciole/config.toml".source = ./common-conf/luciole/config.toml;
+    "fish/config.fish".source = dot "common-conf/fish/config.fish";
+    "foot/foot.ini".source = dot "common-conf/foot/foot.ini";
+    "kitty".source = dot "common-conf/kitty";
+    "winc/themes".source = dot "common-conf/winc/themes";
+    "winc/shell".source = dot "common-conf/winc/shell";
+    "fastfetch".source = dot "common-conf/fastfetch";
+    "luciole/config.toml".source = dot "common-conf/luciole/config.toml";
   };
 
   home.activation.wincConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -57,6 +59,15 @@ in
       chmod 644 "$HOME/.config/winc/config.json"
     fi
   '';
+
+  programs.starship = {
+    enable = true;
+    enableFishIntegration = true;
+    enableZshIntegration = true;
+    settings = {
+      add_newline = false;
+    };
+  };
 
   home.packages = [
     rebuild-env
