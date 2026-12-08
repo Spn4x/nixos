@@ -68,7 +68,7 @@ in
       add_newline = false;
     };
   };
-
+  
   home.packages = [
     rebuild-env
   ];
@@ -91,6 +91,7 @@ in
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     name = "Bibata-Modern-Classic";
