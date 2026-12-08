@@ -80,7 +80,7 @@ delay_ms = 50
 
 [keybinds]
 # Apps & Noctalia
-"Mod+Return" = "spawn foot"
+"Mod+Return" = "spawn footclient"
 "Mod+D"      = "spawn noctalia msg panel-open launcher"
 "Mod+L"      = "spawn noctalia msg session lock"
 "Mod+B"      = "spawn brave --enable-features=UseOzonePlatform,WebUIDarkMode --ozone-platform=wayland --no-first-run --disable-background-networking --no-default-browser-check --force-dark-mode --gtk"
