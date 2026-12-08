@@ -382,6 +382,10 @@ environment.systemPackages = (with pkgs; [
      # wine
      # android-studio
      # jetbrains.idea
+     
+     adwaita-icon-theme
+     hicolor-icon-theme
+     gnome-themes-extra
    ]) ++ custom;
   
   # Fonts Configuration
@@ -415,6 +419,8 @@ environment.systemPackages = (with pkgs; [
       emoji     = [ "Noto Color Emoji" ];
     };
   };
+  
+  services.fstrim.enable = true;
 
   fileSystems."/var/lib/flatpak" = {
   device = "/home/.flatpak-system";
@@ -476,7 +482,7 @@ environment.systemPackages = (with pkgs; [
     automatic = true;
     dates = "daily";
   };
-
+  
   systemd.services.nix-gc.wants = [ "nix-gen-gc.service" ];
   systemd.services.nix-gen-gc = {
   description = "Delete all old NixOS generations except current";
