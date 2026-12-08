@@ -310,7 +310,7 @@ environment.systemPackages = (with pkgs; [
 
      # --- b3 ---
      brave
-     onlyoffice-desktopeditors
+     #onlyoffice-desktopeditors
      mysql-workbench
      #localsend
      
@@ -438,6 +438,7 @@ environment.systemPackages = (with pkgs; [
     "net.lutris.Lutris"
     "io.github.hedge_dev.hedgemodmanager"
     "app.rufin.rufin"
+    "com.collaboraoffice.Office"
   ];
 
   environment.sessionVariables = {
