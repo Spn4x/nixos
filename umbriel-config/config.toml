@@ -91,8 +91,8 @@ delay_ms = 50
 "Mod+W"      = "spawn noctalia msg wallpaper-next"
 "Mod+N"      = "spawn noctalia msg panel-toggle noctalia/notes:panel"
 "Mod+E"      = "spawn luciole"
-#"Mod+Tab"    = "spawn noctalia msg window-switcher hold"
-"Mod+Tab"    = "overview-toggle spread"
+#"Mod+Tab"   = "spawn noctalia msg window-switcher hold"
+"Mod+Tab"    = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Mod+T"      = "workspace-set-layout toggle scrolling dwindle"
 
 # Media & Brightness Keys (work on lockscreen too)
