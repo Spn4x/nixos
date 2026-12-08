@@ -378,6 +378,10 @@ umbriel_overview_type_to_launch_enabled = true
     save_to_file = false
     show_region_dimensions = false
 
+    [shell.session]
+    grid = true
+    grid_columns = 5
+
     [shell.window_switcher]
     mru = true
 
@@ -390,7 +394,7 @@ wallpaper_scheme = "muted"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "kcolorscheme", "luciole", "niri", "qt", "umbriel" ]
-    community_ids = [ "zen-browser", "neovim", "obsidian", "vscode", "obs", "papirus-icons", "yazi" ]
+    community_ids = [ "brave", "zen-browser", "neovim", "obsidian", "vscode", "fastfetch", "obs", "papirus-icons", "yazi" ]
 
 [wallpaper]
 directory = "/home/meismeric/Pictures/Wallpapers"

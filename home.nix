@@ -60,13 +60,27 @@ in
     fi
   '';
 
-  programs.starship = {
+programs.starship = {
     enable = true;
     enableFishIntegration = true;
     enableZshIntegration = true;
     settings = {
       add_newline = false;
       scan_timeout = 200;
+
+      format = "[╭─\\[ ](yellow)$directory[ \\]](yellow)\n[╰─ ](yellow)$character";
+
+      directory = {
+        style = "bold white";
+        format = "[󰉋 $path]($style)";
+        truncation_length = 3;
+        truncate_to_repo = true;
+      };
+
+      character = {
+        success_symbol = "[](bold cyan) [❯](bold green)";
+        error_symbol = "[](bold red) [❯](bold red)";
+      };
     };
   };
   
