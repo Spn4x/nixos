@@ -7,7 +7,7 @@ autostart = [
 ]
 
 [output.eDP-1]
-workspaces = ["1"]
+workspaces = ["1", "2"]
 
 [environment]
 QT_QPA_PLATFORM = "wayland"
@@ -144,7 +144,7 @@ delay_ms = 50
 
 # Workspace Switching
 "Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2 --create"
+"Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3 --create"
 "Mod+4" = "workspace-switch 4 --create"
 "Mod+5" = "workspace-switch 5 --create"
@@ -155,7 +155,7 @@ delay_ms = 50
 
 # Move to Workspace
 "Mod+Shift+1" = "window-move-to-workspace 1"
-"Mod+Shift+2" = "window-move-to-workspace 2 --create"
+"Mod+Shift+2" = "window-move-to-workspace 2"
 "Mod+Shift+3" = "window-move-to-workspace 3 --create"
 "Mod+Shift+4" = "window-move-to-workspace 4 --create"
 "Mod+Shift+5" = "window-move-to-workspace 5 --create"
