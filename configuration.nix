@@ -214,10 +214,10 @@ environment.gnome.excludePackages = with pkgs; [
   services.throttled.enable = true;
   programs.gpu-screen-recorder.enable = false;
   programs.nix-ld.enable = true;
-  virtualisation.docker.enable = true;
+  virtualisation.docker.enable = false;
 
   services.mysql = {
-      enable = true;
+      enable = false;
       package = pkgs.mysql84;
       initialDatabases = [
         { name = "dev_db"; }
