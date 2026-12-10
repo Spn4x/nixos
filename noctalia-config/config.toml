@@ -66,7 +66,7 @@ order = [ "bottom", "Left", "top" ]
     reserve_space = true
     show_tooltip = false
     smart_auto_hide = false
-    start = [ "group:g4", "media", "workspaces" ]
+    start = [ "launcher", "group:g4", "group:g5" ]
 
         [[bar.bottom.capsule_group]]
         accordion = false
@@ -108,9 +108,20 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g4"
-        members = [ "launcher", "wallpaper", "notifications", "bar" ]
+        members = [ "wallpaper", "notifications", "bar", "media" ]
         opacity = 1.0
         padding = 6.0
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g5"
+        members = [ "workspaces", "active_window" ]
+        opacity = 1.0
+        padding = 10.0
 
     [bar.top]
     center = [ "lyrics" ]
@@ -442,7 +453,12 @@ enabled = true
 show_value = false
 
 [widget.launcher]
+capsule = false
+custom_label = ""
 enabled = true
+icon_color = "on_primary_container"
+scale = 1.1500000000000001
+show_glyph = false
 
 [widget.lyrics]
 type = "h465855hgg/lyrics:lyrics"
