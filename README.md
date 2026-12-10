@@ -9,7 +9,7 @@ My NixOS + Home Manager config.
 
 ## Setup
 
-- OS: NixOS 26.05 (zen kernel)
+- OS: NixOS 26.11 (zen kernel)
 - WM: Niri / Umbriel
 - Bar / Shell: Noctalia
 - File Manager: Luciole

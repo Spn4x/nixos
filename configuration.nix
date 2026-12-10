@@ -430,6 +430,7 @@ environment.systemPackages = (with pkgs; [
   };
 
   # Declarative Flatpaks
+  services.flatpak.uninstallUnmanaged = true;
   services.flatpak.enable = true;
   services.flatpak.packages = [
     "org.vinegarhq.Sober"
