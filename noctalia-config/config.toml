@@ -56,7 +56,7 @@ order = [ "bottom", "Left", "top" ]
     capsule = true
     capsule_padding = 10.0
     center = [ "group:g2" ]
-    end = [ "group:g1", "group:g3" ]
+    end = [ "group:g1", "group:g6" ]
     font_family = "Adwaita Sans"
     layer = "auto"
     margin_ends = 0
@@ -75,7 +75,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "privacy", "volume", "battery", "widget" ]
+        members = [ "privacy", "bluetooth", "network", "volume", "battery", "widget" ]
         opacity = 1.0
         padding = 6.0
 
@@ -96,19 +96,8 @@ order = [ "bottom", "Left", "top" ]
         border_width = 1.0
         enabled = true
         fill = "surface_container"
-        id = "g3"
-        members = [ "network", "toggle", "bluetooth", "control-center", "clipboard", "session" ]
-        opacity = 1.0
-        padding = 6.0
-
-        [[bar.bottom.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_container"
         id = "g4"
-        members = [ "wallpaper", "notifications", "bar", "media" ]
+        members = [ "wallpaper", "notifications", "clipboard", "bar", "media" ]
         opacity = 1.0
         padding = 6.0
 
@@ -120,6 +109,17 @@ order = [ "bottom", "Left", "top" ]
         fill = "surface_container"
         id = "g5"
         members = [ "workspaces", "active_window" ]
+        opacity = 1.0
+        padding = 10.0
+
+        [[bar.bottom.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g6"
+        members = [ "control-center", "session" ]
         opacity = 1.0
         padding = 10.0
 
@@ -435,6 +435,9 @@ type = "noctalia/timer:bar"
 
 [widget.bluetooth]
 enabled = true
+hide_when_adapter_off = true
+peek = true
+show_label = true
 
 [widget.brightness]
 enabled = true
@@ -472,7 +475,7 @@ show_progress = true
 title_scroll = "on_hover"
 
 [widget.network]
-show_label = false
+show_label = true
 
 [widget.network_rx]
 network_speed_compact = true
