@@ -7,15 +7,16 @@ order = [ "bottom", "Left", "top" ]
 
     [bar.Left]
     capsule = true
-    center = [ "group:g1", "group:g3", "group:g2" ]
-    enabled = true
-    end = []
-    layer = "overlay"
-    margin_ends = 200
-    position = "right"
-    reserve_space = false
+    center = []
+    enabled = false
+    end = [ "group:g1", "group:g3" ]
+    layer = "auto"
+    margin_ends = 0
+    position = "left"
+    radius = 0
+    reserve_space = true
     show_tooltip = false
-    smart_auto_hide = true
+    smart_auto_hide = false
     start = []
 
         [[bar.Left.capsule_group]]
@@ -25,18 +26,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "brightness", "volume", "tray" ]
-        opacity = 1.0
-        padding = 6.0
-
-        [[bar.Left.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border_width = 1.0
-        enabled = true
-        fill = "surface_container"
-        id = "g2"
-        members = [ "bar_2", "notes" ]
+        members = [ "audio_visualizer", "tray", "color_picker", "bar_2", "notes" ]
         opacity = 1.0
         padding = 6.0
 
@@ -47,11 +37,12 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g3"
-        members = [ "network_tx", "network_rx", "cpu" ]
+        members = [ "network_tx", "network_rx", "cpu", "temp" ]
         opacity = 1.0
         padding = 6.0
 
     [bar.bottom]
+    auto_hide_reserve_space = true
     border = "primary"
     capsule = true
     capsule_padding = 10.0
@@ -63,10 +54,15 @@ order = [ "bottom", "Left", "top" ]
     padding = 15
     position = "bottom"
     radius = 0
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    radius_top_left = 8
+    radius_top_right = 8
     reserve_space = true
     show_tooltip = false
     smart_auto_hide = false
     start = [ "launcher", "group:g4", "group:g5" ]
+    thickness = 33
 
         [[bar.bottom.capsule_group]]
         accordion = false
@@ -97,7 +93,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g4"
-        members = [ "wallpaper", "notifications", "clipboard", "bar", "media" ]
+        members = [ "wallpaper", "notifications", "clipboard", "bar" ]
         opacity = 1.0
         padding = 6.0
 
@@ -108,7 +104,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g5"
-        members = [ "workspaces", "active_window" ]
+        members = [ "workspaces", "taskbar", "active_window" ]
         opacity = 1.0
         padding = 10.0
 
@@ -119,7 +115,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g6"
-        members = [ "control-center", "session" ]
+        members = [ "tray", "bar_3", "control-center", "session" ]
         opacity = 1.0
         padding = 10.0
 
@@ -143,7 +139,7 @@ event_time_format = "{:%-I:%M %p}"
     type = "google"
 
 [control_center.media]
-show_visualizer = false
+show_visualizer = true
 
 [[control_center.shortcuts]]
 type = "wifi"
@@ -161,7 +157,7 @@ type = "power_profile"
 type = "notification"
 
 [[control_center.shortcuts]]
-type = "nightlight"
+type = "demencia89/androidconnect:toggle"
 
 [desktop_widgets]
 schema_version = 2
@@ -203,13 +199,18 @@ widget_order = [ "desktop-widget-0000000000000001" ]
         wave_thickness = 1.0
 
 [dock]
+auto_hide_reveal_delay_ms = 0
+background_opacity = 0.99999997764825821
+compositor_blur = false
 enabled = true
+icon_shadow = true
 icon_size = 36
 launcher_custom_image_colorize = true
+launcher_icon = "background"
 launcher_position = "start"
 layer = "overlay"
 pinned = [ "zen", "brave-browser", "net.lutris.Lutris", "app.rufin.rufin", "winc" ]
-position = "top"
+position = "right"
 reserve_space = false
 show_dots = true
 smart_auto_hide = true
@@ -315,16 +316,23 @@ widget_order = [ "lockscreen-login-box@WL-1", "lockscreen-login-box@eDP-1", "loc
 
 [notification]
 layer = "overlay"
-position = "top_center"
+newest_on_edge = true
+position = "bottom_right"
 
-[osd.kinds]
-media = false
+[osd]
+position = "bottom_right"
+
+    [osd.kinds]
+    media = false
 
 [plugin_settings."barrulus/umbriel-shaders"]
 shaders_placement = "attached"
 
 [plugin_settings."cleboost/hotspot"]
 password = "12345678"
+
+[plugin_settings."goatnath/spotify-lyrics"]
+lyrics-panel_placement = "attached"
 
 [plugin_settings."h465855hgg/lyrics"]
 lyrics_source = "lrclib"
@@ -335,8 +343,18 @@ panel_open_near_click = true
 panel_placement = "attached"
 panel_position = "auto"
 
+[plugin_settings."rylos/usb-manager"]
+auto_mount = true
+
 [plugins]
-enabled = [ "noctalia/timer", "noctalia/notes", "noctalia/umbriel-companion", "piero-93/thinkpad-fan" ]
+enabled = [
+    "noctalia/timer",
+    "noctalia/notes",
+    "noctalia/umbriel-companion",
+    "piero-93/thinkpad-fan",
+    "thaer99ob/default-apps",
+    "rylos/usb-manager"
+]
 
 [shell]
 font_family = "Adwaita Sans"
@@ -358,6 +376,7 @@ umbriel_overview_type_to_launch_enabled = true
     categories = false
     layout = "simple"
     session_search = true
+    show_app_actions = true
     width = 660
 
         [shell.launcher.providers.emoji]
@@ -373,14 +392,16 @@ umbriel_overview_type_to_launch_enabled = true
     launcher_position = "auto"
     open_near_click_clipboard = true
     open_near_click_launcher = true
+    open_near_click_session = true
     polkit_placement = "attached"
-    session_placement = "floating"
-    wallpaper_placement = "floating"
+    session_placement = "attached"
+    wallpaper_placement = "attached"
 
     [shell.screenshot]
     annotate = true
+    freeze_screen = false
     save_to_file = false
-    show_region_dimensions = false
+    show_region_dimensions = true
 
     [shell.session]
     grid = true
@@ -405,13 +426,13 @@ directory = "/home/meismeric/Pictures/Wallpapers"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/meismeric/Pictures/Wallpapers/Watermill.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Bark.png"
 
     [wallpaper.last]
-    path = "/home/meismeric/Pictures/Wallpapers/Watermill.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Bark.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/meismeric/Pictures/Wallpapers/Watermill.png"
+    path = "/home/meismeric/Pictures/Wallpapers/Bark.png"
 
     [[wallpaper.favorite]]
     path = "/home/meismeric/Pictures/Wallpapers/Tower Over the Lake.png"
@@ -423,8 +444,11 @@ transition_on_startup = true
     theme_mode = "dark"
     wallpaper_scheme = "muted"
 
+[widget.active_window]
+display = "text_only"
+
 [widget.audio_visualizer]
-enabled = false
+enabled = true
 mirrored = false
 
 [widget.bar]
@@ -432,6 +456,9 @@ type = "noctalia/umbriel-companion:bar"
 
 [widget.bar_2]
 type = "noctalia/timer:bar"
+
+[widget.bar_3]
+type = "rylos/usb-manager:bar"
 
 [widget.bluetooth]
 enabled = true
@@ -471,6 +498,7 @@ enabled = true
 hide_when_no_media = true
 max_length = 175
 min_length = 175
+rotate_album_art = true
 show_progress = true
 title_scroll = "on_hover"
 
@@ -501,12 +529,22 @@ type = "noctalia/notes:notes"
 [widget.privacy]
 hide_inactive = true
 
+[widget.taskbar]
+focused_output_only = true
+only_active_workspace = true
+workspace_group_capsule = false
+
+[widget.temp]
+label_show_units = false
+
 [widget.toggle]
 type = "cleboost/hotspot:toggle"
 
 [widget.tray]
 capsule = true
+glyph = "arrow-right-from-arc"
 icon_color = "primary"
+peek = true
 
 [widget.volume]
 enabled = true
