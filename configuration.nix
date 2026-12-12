@@ -324,6 +324,7 @@ environment.systemPackages = (with pkgs; [
      godot_4
      playerctl
      python3
+     vscode-langservers-extracted
 
      # PHP + MySQL extensions + Composer
      (php.buildEnv {
