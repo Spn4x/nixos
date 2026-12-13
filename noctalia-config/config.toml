@@ -1,4 +1,5 @@
 [audio]
+colorize_icons = true
 enable_overdrive = true
 enable_sounds = true
 
@@ -71,7 +72,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "privacy", "bluetooth", "toggle_2", "network", "volume", "battery", "widget" ]
+        members = [ "privacy", "toggle_2", "network", "bluetooth", "volume", "battery", "widget" ]
         opacity = 1.0
         padding = 6.0
 
@@ -221,8 +222,14 @@ started = "nwg-look -a"
 [hot_corners]
 enabled = true
 
+    [hot_corners.bottom_right]
+    action = "window_switcher"
+
     [hot_corners.top_left]
     command = "umbriel msg overview-toggle"
+
+    [hot_corners.top_right]
+    action = "control_center"
 
 [location]
 auto_locate = true
@@ -320,7 +327,7 @@ newest_on_edge = true
 position = "bottom_right"
 
 [osd]
-position = "bottom_right"
+position = "bottom_center"
 
     [osd.kinds]
     media = false
@@ -356,7 +363,8 @@ enabled = [
     "piero-93/thinkpad-fan",
     "thaer99ob/default-apps",
     "rylos/usb-manager",
-    "cleboost/hotspot"
+    "cleboost/hotspot",
+    "knyrps/nix-search"
 ]
 
 [shell]
@@ -368,7 +376,7 @@ password_style = "random"
 polkit_agent = true
 screen_time_enabled = true
 telemetry_enabled = true
-time_format = "{:%-I:%M %p}"
+time_format = "1"
 umbriel_audio_provider_enabled = true
 umbriel_overview_type_to_launch_enabled = true
 
@@ -418,6 +426,7 @@ builtin = "Noctalia"
 custom_palette = "the-sakura-fs"
 mode = "dark"
 source = "wallpaper"
+sync_color_scheme = false
 wallpaper_scheme = "muted"
 
     [theme.templates]
@@ -466,6 +475,7 @@ type = "rylos/usb-manager:bar"
 [widget.bluetooth]
 enabled = true
 hide_when_adapter_off = true
+hide_when_no_connected_device = true
 peek = true
 show_label = true
 
@@ -489,7 +499,7 @@ show_value = false
 capsule = false
 custom_label = ""
 enabled = true
-icon_color = "on_primary_container"
+icon_color = "primary"
 scale = 1.1500000000000001
 show_glyph = false
 
@@ -551,9 +561,13 @@ type = "cleboost/hotspot:toggle"
 
 [widget.tray]
 capsule = true
+colorize_icons = false
+drawer_columns = 5
 glyph = "arrow-right-from-arc"
 icon_color = "primary"
+icon_type = "desktop"
 peek = true
+show_tooltip = true
 
 [widget.volume]
 enabled = true

@@ -78,6 +78,7 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./bluetooth-share.nix 
       inputs.umbriel.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
     ];
@@ -100,7 +101,7 @@ in
 
   # Enable networking
   networking.networkmanager.enable = true;
-  programs.nm-applet.enable = true;
+  programs.nm-applet.enable = false;
   services.power-profiles-daemon.enable = true;
 
   # Enable TLP with battery charge thresholds
@@ -120,7 +121,7 @@ in
       
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = false;
-  services.blueman.enable = true; 
+  services.blueman.enable = false; 
   services.upower.enable = true;
 
   # Set your time zone.
@@ -298,6 +299,7 @@ environment.systemPackages = (with pkgs; [
      #beeper
      discord
      gnome-sound-recorder
+     mission-center
 
      # --- b2 ---
      vscode
@@ -325,7 +327,6 @@ environment.systemPackages = (with pkgs; [
      godot_4
      playerctl
      python3
-     vscode-langservers-extracted
 
      # PHP + MySQL extensions + Composer
      (php.buildEnv {
@@ -365,6 +366,9 @@ environment.systemPackages = (with pkgs; [
      
      iw
      qrencode
+     nix-search-tv
+     fzf
+     xdg-utils
 
      # --- commented ---
      # fastfetch
@@ -399,14 +403,14 @@ environment.systemPackages = (with pkgs; [
       gtk-icon-theme-name=Papirus-Dark
     '';
     
-    programs.dconf.profiles.user.databases = [
-      {
-        lockAll = true;
-        settings."org/gnome/desktop/interface" = {
-          icon-theme = "Papirus-Dark";
-        };
-      }
-    ];
+    # programs.dconf.profiles.user.databases = [
+    #   {
+    #     lockAll = true;
+    #     settings."org/gnome/desktop/interface" = {
+    #       icon-theme = "Papirus-Dark";
+    #     };
+    #   }
+    # ];
   
   # Fonts Configuration
   fonts.fontDir.enable = true;
