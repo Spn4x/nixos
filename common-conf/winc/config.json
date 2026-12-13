@@ -3,6 +3,9 @@
     "font": "jetbrains mono",
     "size": 15,
     "wordWrap": true,
+    "minimap": true,
+    "inlineDiagnostics": true,
+    "hoverAbove": true,
     "diffInline": false
   },
   "ui": {
@@ -49,9 +52,19 @@
       ]
     }
   },
+  "format": {
+    "onSave": true,
+    "commands": {
+      "html": "superhtml fmt --stdin"
+    },
+    "fixOnSave": true
+  },
   "lsp": {
     "enabled": true,
-    "autoStart": true
+    "autoStart": true,
+    "commands": {
+      "html": "emmet-language-server --stdio"
+    }
   },
   "theme": "dark",
   "darkTheme": "veil-umber"

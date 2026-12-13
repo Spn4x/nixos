@@ -96,10 +96,11 @@ in
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "mythix";
 
   # Enable networking
   networking.networkmanager.enable = true;
+  programs.nm-applet.enable = true;
   services.power-profiles-daemon.enable = true;
 
   # Enable TLP with battery charge thresholds
@@ -118,7 +119,7 @@ in
   };
       
   hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
+  hardware.bluetooth.powerOnBoot = false;
   services.blueman.enable = true; 
   services.upower.enable = true;
 
@@ -361,6 +362,9 @@ environment.systemPackages = (with pkgs; [
      cbonsai
      ncdu
      tree
+     
+     iw
+     qrencode
 
      # --- commented ---
      # fastfetch
@@ -387,7 +391,22 @@ environment.systemPackages = (with pkgs; [
      adwaita-icon-theme
      hicolor-icon-theme
      gnome-themes-extra
+     papirus-icon-theme
    ]) ++ custom;
+   
+   environment.etc."xdg/gtk-3.0/settings.ini".text = ''
+      [Settings]
+      gtk-icon-theme-name=Papirus-Dark
+    '';
+    
+    programs.dconf.profiles.user.databases = [
+      {
+        lockAll = true;
+        settings."org/gnome/desktop/interface" = {
+          icon-theme = "Papirus-Dark";
+        };
+      }
+    ];
   
   # Fonts Configuration
   fonts.fontDir.enable = true;

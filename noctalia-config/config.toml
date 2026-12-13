@@ -71,7 +71,7 @@ order = [ "bottom", "Left", "top" ]
         enabled = true
         fill = "surface_container"
         id = "g1"
-        members = [ "privacy", "bluetooth", "network", "volume", "battery", "widget" ]
+        members = [ "privacy", "bluetooth", "toggle_2", "network", "volume", "battery", "widget" ]
         opacity = 1.0
         padding = 6.0
 
@@ -329,7 +329,9 @@ position = "bottom_right"
 shaders_placement = "attached"
 
 [plugin_settings."cleboost/hotspot"]
-password = "12345678"
+autostart = false
+password = "123456788"
+ssid = "ThinkSpot"
 
 [plugin_settings."goatnath/spotify-lyrics"]
 lyrics-panel_placement = "attached"
@@ -353,7 +355,8 @@ enabled = [
     "noctalia/umbriel-companion",
     "piero-93/thinkpad-fan",
     "thaer99ob/default-apps",
-    "rylos/usb-manager"
+    "rylos/usb-manager",
+    "cleboost/hotspot"
 ]
 
 [shell]
@@ -399,7 +402,7 @@ umbriel_overview_type_to_launch_enabled = true
 
     [shell.screenshot]
     annotate = true
-    freeze_screen = false
+    freeze_screen = true
     save_to_file = false
     show_region_dimensions = true
 
@@ -503,6 +506,8 @@ show_progress = true
 title_scroll = "on_hover"
 
 [widget.network]
+color = "on_primary_container"
+icon_color = "primary"
 show_label = true
 
 [widget.network_rx]
@@ -538,6 +543,10 @@ workspace_group_capsule = false
 label_show_units = false
 
 [widget.toggle]
+type = "cleboost/hotspot:toggle"
+
+[widget.toggle_2]
+glyph = "circle-arrow-up-left-filled"
 type = "cleboost/hotspot:toggle"
 
 [widget.tray]
