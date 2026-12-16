@@ -67,7 +67,13 @@
     }
   },
   "plugins": {
-    "enabled": true
+    "enabled": true,
+    "active": {
+      "dhj.html": true,
+      "winc.javascript": true,
+      "winc.php": true,
+      "winc.shell": true
+    }
   },
   "theme": "dark",
   "darkTheme": "veil-umber"
