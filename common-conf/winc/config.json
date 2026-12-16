@@ -63,6 +63,7 @@
     "enabled": true,
     "autoStart": true,
     "commands": {
+      "php": "emmet-language-server --stdio",
       "html": "emmet-language-server --stdio"
     }
   },

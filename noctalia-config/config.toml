@@ -184,15 +184,15 @@ widget_order = [ "desktop-widget-0000000000000001" ]
         [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
         background = false
         background_color = "surface"
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.8
         background_padding = 10
         background_radius = 12
-        bar_width = 0.59999999999999998
+        bar_width = 0.6
         bloom_intensity = 0.5
         fade_when_idle = true
-        inner_diameter = 0.69999999999999996
+        inner_diameter = 0.7
         primary_color = "on_primary"
-        ring_opacity = 0.80000000000000004
+        ring_opacity = 0.8
         rotation_speed = 0.5
         secondary_color = "on_primary"
         sensitivity = 1.5
@@ -201,7 +201,7 @@ widget_order = [ "desktop-widget-0000000000000001" ]
 
 [dock]
 auto_hide_reveal_delay_ms = 0
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 compositor_blur = false
 enabled = true
 icon_shadow = true

@@ -328,6 +328,7 @@ environment.systemPackages = (with pkgs; [
      playerctl
      python3
      emmet-language-server
+     phpactor
 
      # PHP + MySQL extensions + Composer
      (php.buildEnv {
