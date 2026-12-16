@@ -66,6 +66,9 @@
       "html": "emmet-language-server --stdio"
     }
   },
+  "plugins": {
+    "enabled": true
+  },
   "theme": "dark",
   "darkTheme": "veil-umber"
 }

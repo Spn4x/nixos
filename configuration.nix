@@ -219,7 +219,7 @@ environment.gnome.excludePackages = with pkgs; [
   virtualisation.docker.enable = false;
 
   services.mysql = {
-      enable = false;
+      enable = true;
       package = pkgs.mysql84;
       initialDatabases = [
         { name = "dev_db"; }
