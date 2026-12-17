@@ -27,11 +27,11 @@ wincLibs = with pkgs; [
 
   winc = pkgs.stdenv.mkDerivation rec {
     pname = "winc";
-    version = "0.3.601";
+    version = "0.3.798";
 
   src = pkgs.fetchurl {
       url = "https://github.com/DEEIX-AI/Winc/releases/download/v${version}/winc-${version}-1-x86_64.pkg.tar.zst";
-      hash = "sha256:7aec91d8e62edf06e0587ded56509b88ea2c79530255f7ea3cbbe79f00e571fc";
+      hash = "sha256:7d3a857dbe7b7b102c55b0b0e09e3aca41b1695a34b0ddf1277eb6f625ff0a53";
     };
 
     nativeBuildInputs = with pkgs; [
